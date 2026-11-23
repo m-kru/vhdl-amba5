@@ -6,8 +6,8 @@ library ieee;
   use ieee.std_logic_1164.all;
   use ieee.numeric_std.all;
 
-library amba5;
-  use amba5.string_pkg.all;
+library types;
+  use types.fstring.all;
 
 library work;
   use work.apb.all;
@@ -184,7 +184,7 @@ package serial_bridge is
   -- APB build time configuration elements are set via the req_o initial value.
   type serial_bridge_t is record
     -- Configuration elements
-    REPORT_PREFIX   : string_t; -- Optional prefix used in report messages
+    REPORT_PREFIX   : fstr256_t; -- Optional prefix used in report messages
     ADDR_BYTE_COUNT : positive range 1 to 4; -- Number of used address bytes
 
     -- Output elements

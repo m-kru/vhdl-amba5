@@ -6,9 +6,9 @@ library ieee;
   use ieee.std_logic_1164.all;
   use ieee.numeric_std.all;
 
-library amba5;
-  use amba5.data.all;
-  use amba5.string_pkg.all;
+library types;
+  use types.data.all;
+  use types.fstring.all;
 
 library work;
   use work.apb.all;
@@ -22,7 +22,7 @@ package bfm is
 
   -- BFM configuration type.
   type config_t is record
-    REPORT_PREFIX : string_t; -- Prefix used while printing report messages.
+    REPORT_PREFIX : fstr256_t; -- Prefix used while printing report messages.
     timeout : time; -- Maximum time to wait before an alert is issued when waiting for ready signal from the Completer.
     timeout_severity : severity_level; -- Timeout report severity.
   end record;

@@ -5,8 +5,8 @@
 library ieee;
   use ieee.std_logic_1164.all;
 
-library amba5;
-  use amba5.string_pkg.all;
+library types;
+  use types.fstring.all;
 
 library work;
   use work.axi_stream.all;
@@ -18,7 +18,7 @@ package checker is
   -- A checker capable of detecting interface errors and warnings.
   type checker_t is record
     -- Configuration elements
-    REPORT_PREFIX : string_t; -- Optional REPORT_PREFIX used in report messages.
+    REPORT_PREFIX : fstr256_t; -- Optional REPORT_PREFIX used in report messages.
     -- Output elements
     errors_o   : interface_errors_t;
     warnings_o : interface_warnings_t;

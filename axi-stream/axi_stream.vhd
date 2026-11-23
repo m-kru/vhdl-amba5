@@ -5,8 +5,8 @@
 library ieee;
   use ieee.std_logic_1164.all;
 
-library amba5;
-  use amba5.data.all;
+library types;
+  use types.data.all;
 
 -- The axi_stream package contains types and subprograms useful for designs with AXI-Stream Protocol.
 package axi_stream is

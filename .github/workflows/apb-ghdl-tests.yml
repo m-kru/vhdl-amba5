@@ -8,6 +8,12 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+      - name: Checkout vhdl-types
+        uses: actions/checkout@v4
+        with:
+          repository: m-kru/vhdl-types
+          ref: master
+          path: vhdl-types
       - name: Setup GHDL with LLVM backend
         uses: ghdl/setup-ghdl@v1
         with:

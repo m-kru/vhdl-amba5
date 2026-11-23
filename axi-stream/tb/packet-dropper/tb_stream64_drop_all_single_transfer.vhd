@@ -1,8 +1,8 @@
 library ieee;
   use ieee.std_logic_1164.all;
 
-library amba5;
-  use amba5.data.all;
+library types;
+  use types.data.all;
 
 library amba5_axi_stream;
   use amba5_axi_stream.axi_stream.all;

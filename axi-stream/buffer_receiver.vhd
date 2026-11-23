@@ -2,9 +2,9 @@ library ieee;
   use ieee.std_logic_1164.all;
   use ieee.numeric_std.all;
 
-library amba5;
-  use amba5.data.all;
-  use amba5.string_pkg.all;
+library types;
+  use types.data.all;
+  use types.fstring.all;
 
 library work;
   use work.axi_stream.all;
@@ -19,7 +19,7 @@ package buffer_receiver is
   -- To get the capacity of the buffer use the buf'length attribute.
   type buffer_receiver_t is record
     -- Configuration elements
-    REPORT_PREFIX : string_t; -- Optional REPORT_PREFIX used in report messages.
+    REPORT_PREFIX : fstr256_t; -- Optional REPORT_PREFIX used in report messages.
     -- Output elements
     buf : data8_array_t; -- Data buffer
     len : natural; -- Current buf length, equals data bytes in packet.

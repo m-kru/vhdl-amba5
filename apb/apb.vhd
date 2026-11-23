@@ -6,8 +6,8 @@ library ieee;
   use ieee.std_logic_1164.all;
   use ieee.numeric_std.all;
 
-library amba5;
-  use amba5.string_pkg.all;
+library types;
+  use types.fstring.all;
 
 -- The apb package contains types and subprograms useful for designs with Advanced Peripheral Bus (APB).
 package apb is
@@ -257,19 +257,19 @@ package apb is
   --
   -- The returned string is empty if masks has no zero masks.
   -- Otherwise, the string contains an error message.
-  function masks_has_zero (masks : mask_array_t) return string_t;
+  function masks_has_zero (masks : mask_array_t) return fstr256_t;
 
   -- Checks whether an address contains a meta value.
   --
   -- The returned string is empty if addr has no meta values.
   -- Otherwise, the string contains an error message.
-  function addr_has_meta (addr : unsigned(31 downto 0)) return string_t;
+  function addr_has_meta (addr : unsigned(31 downto 0)) return fstr256_t;
 
   -- Checks whether all addresses in array has no meta values.
   --
   -- The returned string is empty if no address has meta value.
   -- Otherwise, the string contains an error message.
-  function addrs_has_meta (addrs : addr_array_t) return string_t;
+  function addrs_has_meta (addrs : addr_array_t) return fstr256_t;
 
   -- Checks whether address is aligned to 4 bytes.
   --
@@ -277,28 +277,28 @@ package apb is
   -- However, unaligned address does not make sense for Completer address space
   -- start address. The returned string is empty if addr is aligned.
   -- Otherwise, the returned string contains an error message.
-  function is_addr_aligned (addr : unsigned(31 downto 0)) return string_t;
+  function is_addr_aligned (addr : unsigned(31 downto 0)) return fstr256_t;
 
   -- Checks whether all addresses in the array are aligned.
   --
   -- The returned string is empty if all addresses are aligned. Otherwise, the returned
   -- string contains an error message.
-  function are_addrs_aligned (addrs : addr_array_t) return string_t;
+  function are_addrs_aligned (addrs : addr_array_t) return fstr256_t;
 
   -- Checks whether address is within the given mask range.
   --
   -- The returned string is empty if addr is within the given mask range.
   -- Otherwise, the returned string contains an error message.
-  function is_addr_in_mask (addr : unsigned(31 downto 0); mask : bit_vector(31 downto 0)) return string_t;
+  function is_addr_in_mask (addr : unsigned(31 downto 0); mask : bit_vector(31 downto 0)) return fstr256_t;
 
   -- Checks whether all addresses are within the given mask ranges.
   --
   -- The returned string is empty if all addresses are within the given mask ranges.
   -- Otherwise, the returned string contains an error message.
-  function are_addrs_in_masks (addrs : addr_array_t; masks : mask_array_t) return string_t;
+  function are_addrs_in_masks (addrs : addr_array_t; masks : mask_array_t) return fstr256_t;
 
   -- Checks whether any pair of address spaces overlap.
-  function does_addr_space_overlap (addrs : addr_array_t; masks : mask_array_t) return string_t;
+  function does_addr_space_overlap (addrs : addr_array_t; masks : mask_array_t) return fstr256_t;
 
   -- Or reduce operation required by Crossbar and Shared Bus.
   function or_reduce (slv : std_logic_vector) return std_logic;
@@ -581,7 +581,7 @@ package body apb is
     return to_unsigned(n, 32);
   end function;
 
-  function masks_has_zero (masks : mask_array_t) return string_t is
+  function masks_has_zero (masks : mask_array_t) return fstr256_t is
     constant zero : bit_vector(31 downto 0) := (others => '0');
   begin
     for m in masks'range loop
@@ -589,30 +589,30 @@ package body apb is
         return make("masks(" & to_string(m) & ") has only zeros");
       end if;
     end loop;
-    return NULL_STRING;
+    return NULL_FSTR256;
   end function;
 
-  function addr_has_meta (addr : unsigned(31 downto 0)) return string_t is
+  function addr_has_meta (addr : unsigned(31 downto 0)) return fstr256_t is
   begin
     for b in addr'range loop
       if addr(b) /= '0' and addr(b) /= '1' then
         return make("addr """ & to_string(addr) & """ has meta value at bit " & to_string(b));
       end if;
     end loop;
-    return NULL_STRING;
+    return NULL_FSTR256;
   end function;
 
-  function addrs_has_meta (addrs : addr_array_t) return string_t is
+  function addrs_has_meta (addrs : addr_array_t) return fstr256_t is
   begin
     for a in addrs'range loop
-      if addr_has_meta(addrs(a)) /= NULL_STRING then
+      if addr_has_meta(addrs(a)) /= NULL_FSTR256 then
         return make("addrs(" & to_string(a) & "): " & addr_has_meta(addrs(a)));
       end if;
     end loop;
-    return NULL_STRING;
+    return NULL_FSTR256;
   end function;
 
-  function is_addr_aligned (addr : unsigned(31 downto 0)) return string_t is
+  function is_addr_aligned (addr : unsigned(31 downto 0)) return fstr256_t is
   begin
     for b in 0 to 1 loop
       if addr(b) /= '0' then
@@ -621,44 +621,44 @@ package body apb is
         );
       end if;
     end loop;
-    return NULL_STRING;
+    return NULL_FSTR256;
   end function;
 
-  function are_addrs_aligned (addrs : addr_array_t) return string_t is
+  function are_addrs_aligned (addrs : addr_array_t) return fstr256_t is
   begin
     for a in addrs'range loop
-      if is_addr_aligned(addrs(a)) /= NULL_STRING then
+      if is_addr_aligned(addrs(a)) /= NULL_FSTR256 then
         return make("addrs(" & to_string(a) & "): " & is_addr_aligned(addrs(a)));
       end if;
     end loop;
-    return NULL_STRING;
+    return NULL_FSTR256;
   end function;
 
-  function is_addr_in_mask (addr : unsigned(31 downto 0); mask : bit_vector(31 downto 0)) return string_t is
+  function is_addr_in_mask (addr : unsigned(31 downto 0); mask : bit_vector(31 downto 0)) return fstr256_t is
     constant zero : std_logic_vector(31 downto 0) := (others => '0');
   begin
     if (std_logic_vector(addr) and not to_std_logic_vector(mask)) /= zero then
       return make("addr """ & to_string(addr) & """ not in mask """ & to_string(mask) & """");
     end if;
-    return NULL_STRING;
+    return NULL_FSTR256;
   end function;
 
-  function are_addrs_in_masks (addrs : addr_array_t; masks : mask_array_t) return string_t is
+  function are_addrs_in_masks (addrs : addr_array_t; masks : mask_array_t) return fstr256_t is
   begin
     assert addrs'length = masks'length
       report "addrs length (" & to_string(addrs'length) & ") /= masks length (" & to_string(addrs'length) & ")"
       severity failure;
 
       for i in addrs'range loop
-        if is_addr_in_mask(addrs(i), masks(i)) /= NULL_STRING then
+        if is_addr_in_mask(addrs(i), masks(i)) /= NULL_FSTR256 then
           return make("index " & to_string(i) & ": " & is_addr_in_mask(addrs(i), masks(i)));
         end if;
       end loop;
 
-      return NULL_STRING;
+      return NULL_FSTR256;
   end function;
 
-  function does_addr_space_overlap (addrs : addr_array_t; masks : mask_array_t) return string_t is
+  function does_addr_space_overlap (addrs : addr_array_t; masks : mask_array_t) return fstr256_t is
     constant zero : std_logic_vector(31 downto 0) := (others => '0');
   begin
     assert addrs'length = masks'length
@@ -679,7 +679,7 @@ package body apb is
       end loop;
     end loop;
 
-    return NULL_STRING;
+    return NULL_FSTR256;
   end function;
 
   function or_reduce (slv : std_logic_vector) return std_logic is
