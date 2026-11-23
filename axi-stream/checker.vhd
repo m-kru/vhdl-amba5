@@ -39,7 +39,7 @@ package checker is
   function init (REPORT_PREFIX : string := "axi_stream: checker: ") return checker_t;
 
   -- Resets the checker. It enforces clear of errors and warnings and resets the checker state.
-  function reset (checker : checker_t) return checker_t;
+  function reset (chkr : checker_t) return checker_t;
 
   --
   -- Clocks checker state functions.
@@ -52,56 +52,56 @@ package checker is
   --
 
   function clock (
-    checker : checker_t;
+    chkr    : checker_t;
     stream  : stream8_t;
     ready   : std_logic := '1';
     clear   : std_logic := '0'
   ) return checker_t;
 
   function clock (
-    checker : checker_t;
+    chkr    : checker_t;
     stream  : stream16_t;
     ready   : std_logic := '1';
     clear   : std_logic := '0'
   ) return checker_t;
 
   function clock (
-    checker : checker_t;
+    chkr    : checker_t;
     stream  : stream32_t;
     ready   : std_logic := '1';
     clear   : std_logic := '0'
   ) return checker_t;
 
   function clock (
-    checker : checker_t;
+    chkr    : checker_t;
     stream  : stream64_t;
     ready   : std_logic := '1';
     clear   : std_logic := '0'
   ) return checker_t;
 
   function clock (
-    checker : checker_t;
+    chkr    : checker_t;
     stream  : stream128_t;
     ready   : std_logic := '1';
     clear   : std_logic := '0'
   ) return checker_t;
 
   function clock (
-    checker : checker_t;
+    chkr    : checker_t;
     stream  : stream256_t;
     ready   : std_logic := '1';
     clear   : std_logic := '0'
   ) return checker_t;
 
   function clock (
-    checker : checker_t;
+    chkr    : checker_t;
     stream  : stream512_t;
     ready   : std_logic := '1';
     clear   : std_logic := '0'
   ) return checker_t;
 
   function clock (
-    checker : checker_t;
+    chkr    : checker_t;
     stream  : stream1024_t;
     ready   : std_logic := '1';
     clear   : std_logic := '0';
@@ -122,8 +122,8 @@ package body checker is
   end function;
 
 
-  function reset (checker : checker_t) return checker_t is
-    variable ck : checker_t := checker;
+  function reset (chkr : checker_t) return checker_t is
+    variable ck : checker_t := chkr;
   begin
     ck.errors_o := INTERFACE_ERRORS_NONE;
     ck.warnings_o := INTERFACE_WARNINGS_NONE;
@@ -136,11 +136,11 @@ package body checker is
 
 
   function stateless_checks (
-    checker : checker_t;
+    chkr    : checker_t;
     stream  : stream1024_t;
     data_byte_count : positive := 128
   ) return checker_t is
-    variable ck : checker_t := checker;
+    variable ck : checker_t := chkr;
   begin
     if stream.valid = '1' and stream.wakeup /= '1' then
       ck.errors_o.valid_no_wakeup := '1';
@@ -174,11 +174,11 @@ package body checker is
 
 
   function clock_sleep (
-    checker : checker_t;
+    chkr    : checker_t;
     stream  : stream1024_t;
     data_byte_count : positive := 128
   ) return checker_t is
-    variable ck : checker_t := checker;
+    variable ck : checker_t := chkr;
   begin
     ck.transfer_count := 0;
 
@@ -197,12 +197,12 @@ package body checker is
 
 
   function clock_wakeup (
-    checker : checker_t;
+    chkr    : checker_t;
     stream  : stream1024_t;
     ready   : std_logic := '1';
     data_byte_count : positive := 128
   ) return checker_t is
-    variable ck : checker_t := checker;
+    variable ck : checker_t := chkr;
   begin
     if stream.wakeup = '0' then
       if ck.transfer_count = 0 then
@@ -248,89 +248,89 @@ package body checker is
 
 
   function clock (
-    checker : checker_t;
+    chkr    : checker_t;
     stream  : stream8_t;
     ready   : std_logic := '1';
     clear   : std_logic := '0'
   ) return checker_t is
   begin
-    return clock(checker, to_stream1024(stream), ready, clear, 1);
+    return clock(chkr, to_stream1024(stream), ready, clear, 1);
   end;
 
 
   function clock (
-    checker : checker_t;
+    chkr    : checker_t;
     stream  : stream16_t;
     ready   : std_logic := '1';
     clear   : std_logic := '0'
   ) return checker_t is
   begin
-    return clock(checker, to_stream1024(stream), ready, clear, 2);
+    return clock(chkr, to_stream1024(stream), ready, clear, 2);
   end;
 
 
   function clock (
-    checker : checker_t;
+    chkr    : checker_t;
     stream  : stream32_t;
     ready   : std_logic := '1';
     clear   : std_logic := '0'
   ) return checker_t is
   begin
-    return clock(checker, to_stream1024(stream), ready, clear, 4);
+    return clock(chkr, to_stream1024(stream), ready, clear, 4);
   end;
 
 
   function clock (
-    checker : checker_t;
+    chkr    : checker_t;
     stream  : stream64_t;
     ready   : std_logic := '1';
     clear   : std_logic := '0'
   ) return checker_t is
   begin
-    return clock(checker, to_stream1024(stream), ready, clear, 8);
+    return clock(chkr, to_stream1024(stream), ready, clear, 8);
   end;
 
 
   function clock (
-    checker : checker_t;
+    chkr    : checker_t;
     stream  : stream128_t;
     ready   : std_logic := '1';
     clear   : std_logic := '0'
   ) return checker_t is
   begin
-    return clock(checker, to_stream1024(stream), ready, clear, 16);
+    return clock(chkr, to_stream1024(stream), ready, clear, 16);
   end;
 
 
   function clock (
-    checker : checker_t;
+    chkr    : checker_t;
     stream  : stream256_t;
     ready   : std_logic := '1';
     clear   : std_logic := '0'
   ) return checker_t is
   begin
-    return clock(checker, to_stream1024(stream), ready, clear, 32);
+    return clock(chkr, to_stream1024(stream), ready, clear, 32);
   end;
 
   function clock (
-    checker : checker_t;
+    chkr    : checker_t;
     stream  : stream512_t;
     ready   : std_logic := '1';
     clear   : std_logic := '0'
   ) return checker_t is
   begin
-    return clock(checker, to_stream1024(stream), ready, clear, 64);
+    return clock(chkr, to_stream1024(stream), ready, clear, 64);
   end;
 
 
   function clock (
-    checker : checker_t;
+    chkr    : checker_t;
     stream  : stream1024_t;
     ready   : std_logic := '1';
     clear   : std_logic := '0';
     data_byte_count : positive := 128
   ) return checker_t is
-    variable ck : checker_t := checker;
+    variable ck : checker_t := chkr;
   begin
     if clear = '1' then
       ck.errors_o   := INTERFACE_ERRORS_NONE;
