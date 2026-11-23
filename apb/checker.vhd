@@ -69,7 +69,7 @@ package checker is
   function init (REPORT_PREFIX : string := "apb: checker: ") return checker_t;
 
   -- Resets the checker. It enforces clear of errors and warnings and resets the checker state.
-  function reset (checker : checker_t) return checker_t;
+  function reset (chkr : checker_t) return checker_t;
 
   -- Clocks checker state.
   --
@@ -79,10 +79,10 @@ package checker is
   --
   -- Clearing does not impact the checker state.
   function clock (
-    checker : checker_t;
-    req     : requester_out_t;
-    com     : completer_out_t;
-    clear   : std_logic := '0'
+    chkr  : checker_t;
+    req   : requester_out_t;
+    com   : completer_out_t;
+    clear : std_logic := '0'
   ) return checker_t;
 
 end package;
@@ -96,8 +96,8 @@ package body checker is
     return ck;
   end function;
 
-  function reset (checker : checker_t) return checker_t is
-    variable ck : checker_t := checker;
+  function reset (chkr : checker_t) return checker_t is
+    variable ck : checker_t := chkr;
   begin
     ck.errors_o := INTERFACE_ERRORS_NONE;
     ck.warnings_o := INTERFACE_WARNINGS_NONE;
@@ -107,8 +107,8 @@ package body checker is
     return ck;
   end function;
 
-  function stateless_checks (checker : checker_t; req : requester_out_t; com : completer_out_t) return checker_t is
-    variable ck : checker_t := checker;
+  function stateless_checks (chkr : checker_t; req : requester_out_t; com : completer_out_t) return checker_t is
+    variable ck : checker_t := chkr;
   begin
     --
     -- error checks
@@ -152,8 +152,13 @@ package body checker is
     return ck;
   end function;
 
-  function stable_checks (checker : checker_t; req : requester_out_t; com : completer_out_t; whenn : string) return checker_t is
-    variable ck : checker_t := checker;
+  function stable_checks (
+    chkr  : checker_t;
+    req   : requester_out_t;
+    com   : completer_out_t;
+    whenn : string
+  ) return checker_t is
+    variable ck : checker_t := chkr;
   begin
     if req.addr /= ck.prev_req.addr then
       ck.errors_o.addr_change := '1';
@@ -217,11 +222,11 @@ package body checker is
 
   -- clock_idle clocks checker in IDLE state.
   function clock_idle (
-    checker : checker_t;
-    req     : requester_out_t;
-    com     : completer_out_t
+    chkr : checker_t;
+    req  : requester_out_t;
+    com  : completer_out_t
   ) return checker_t is
-    variable ck : checker_t := checker;
+    variable ck : checker_t := chkr;
   begin
     if req.selx = '1' and req.enable = '1' then
       ck.errors_o.setup_entry := '1';
@@ -241,11 +246,11 @@ package body checker is
 
   -- clock_setup clocks checker in SETUP state.
   function clock_setup (
-    checker : checker_t;
-    req     : requester_out_t;
-    com     : completer_out_t
+    chkr : checker_t;
+    req  : requester_out_t;
+    com  : completer_out_t
   ) return checker_t is
-    variable ck : checker_t := checker;
+    variable ck : checker_t := chkr;
   begin
     if req.selx = '1' and req.enable = '1' then
       if com.ready = '1' then
@@ -268,11 +273,11 @@ package body checker is
 
   -- clock_access clocks checker in ACCESS state.
   function clock_access (
-    checker : checker_t;
+    chkr    : checker_t;
     req     : requester_out_t;
     com     : completer_out_t
   ) return checker_t is
-    variable ck : checker_t := checker;
+    variable ck : checker_t := chkr;
   begin
     ck := stable_checks(ck, req, com, "ACCESS state");
 
@@ -292,11 +297,11 @@ package body checker is
 
 
   function clock_after_transfer (
-    checker : checker_t;
-    req : requester_out_t;
-    com : completer_out_t
+    chkr : checker_t;
+    req  : requester_out_t;
+    com  : completer_out_t
   ) return checker_t is
-    variable ck : checker_t := checker;
+    variable ck : checker_t := chkr;
   begin
     if req.selx = '0' then
       ck.state := IDLE;
@@ -312,12 +317,12 @@ package body checker is
 
 
   function clock (
-    checker : checker_t;
-    req     : requester_out_t;
-    com     : completer_out_t;
-    clear   : std_logic := '0'
+    chkr  : checker_t;
+    req   : requester_out_t;
+    com   : completer_out_t;
+    clear : std_logic := '0'
   ) return checker_t is
-    variable ck : checker_t := checker;
+    variable ck : checker_t := chkr;
   begin
     if clear = '1' then
       ck.errors_o   := INTERFACE_ERRORS_NONE;
