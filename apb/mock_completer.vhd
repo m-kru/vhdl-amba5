@@ -69,7 +69,7 @@ package body mock_completer is
       report REPORT_PREFIX & "ADDR " & to_string(ADDR) & " is not byte-aligned"
       severity failure;
 
-    mc.REPORT_PREFIX := make(REPORT_PREFIX);
+    mc.REPORT_PREFIX := to_fstr256(REPORT_PREFIX);
     mc.ADDR := ADDR;
     return mc;
   end function;

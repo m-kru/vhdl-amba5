@@ -46,7 +46,7 @@ package checker is
   -- Useful for internal tests.
   -- It puts checker into the ACCESS state waiting for the ready signal assertion during read transfer.
   constant READ_TRANSFER_ACCESS_STATE_WAITING_FOR_READY : checker_t := (
-    REPORT_PREFIX => make("apb: checker: "),
+    REPORT_PREFIX => to_fstr256("apb: checker: "),
     errors_o   => INTERFACE_ERRORS_NONE,
     warnings_o => INTERFACE_WARNINGS_NONE,
     state      => ACCSS,
@@ -57,7 +57,7 @@ package checker is
   -- Useful for internal tests.
   -- It puts checker into the ACCESS state waiting for the ready signal assertion during write transfer.
   constant WRITE_TRANSFER_ACCESS_STATE_WAITING_FOR_READY : checker_t := (
-    REPORT_PREFIX => make("apb: checker: "),
+    REPORT_PREFIX => to_fstr256("apb: checker: "),
     errors_o   => INTERFACE_ERRORS_NONE,
     warnings_o => INTERFACE_WARNINGS_NONE,
     state      => ACCSS,
@@ -92,7 +92,7 @@ package body checker is
   function init (REPORT_PREFIX : string := "apb: checker: ") return checker_t is
     variable ck : checker_t;
   begin
-    ck.REPORT_PREFIX := make(REPORT_PREFIX);
+    ck.REPORT_PREFIX := to_fstr256(REPORT_PREFIX);
     return ck;
   end function;
 

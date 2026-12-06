@@ -276,7 +276,7 @@ package body serial_bridge is
     data            : std_logic_vector(31 downto 0) := (others => '-')
   ) return serial_bridge_t is
     constant sb : serial_bridge_t := (
-      REPORT_PREFIX   => make(REPORT_PREFIX),
+      REPORT_PREFIX   => to_fstr256(REPORT_PREFIX),
       ADDR_BYTE_COUNT => ADDR_BYTE_COUNT,
       ibyte_ready     => ibyte_ready,
       obyte_valid     => obyte_valid,

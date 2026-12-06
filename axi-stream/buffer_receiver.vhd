@@ -46,7 +46,7 @@ package body buffer_receiver is
   ) return buffer_receiver_t is
     variable br : buffer_receiver_t(buf(buf_len - 1 downto 0));
   begin
-    br.REPORT_PREFIX := make(REPORT_PREFIX);
+    br.REPORT_PREFIX := to_fstr256(REPORT_PREFIX);
     br.buf := (others => x"UU");
     br.len := 0;
     br.transfers := 0;

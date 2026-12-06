@@ -28,7 +28,7 @@ package bfm is
   end record;
 
   constant DEFAULT_CONFIG : config_t := (
-    REPORT_PREFIX  => make("apb: bfm: "),
+    REPORT_PREFIX  => to_fstr256("apb: bfm: "),
     timeout => 100 ns,
     timeout_severity => error
   );
@@ -122,7 +122,7 @@ package body bfm is
     timeout : time   := 100 ns;
     timeout_severity : severity_level := error
   ) return config_t is
-    constant cfg : config_t := (make(REPORT_PREFIX), timeout, timeout_severity);
+    constant cfg : config_t := (to_fstr256(REPORT_PREFIX), timeout, timeout_severity);
   begin
     return cfg;
   end function;

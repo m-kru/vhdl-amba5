@@ -115,7 +115,7 @@ package body checker is
   function init (REPORT_PREFIX : string := "axi_stream: checker: ") return checker_t is
     variable ck : checker_t;
   begin
-    ck.REPORT_PREFIX := make(REPORT_PREFIX);
+    ck.REPORT_PREFIX := to_fstr256(REPORT_PREFIX);
     ck.errors_o := INTERFACE_ERRORS_NONE;
     ck.warnings_o := INTERFACE_WARNINGS_NONE;
     return ck;

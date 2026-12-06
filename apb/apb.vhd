@@ -586,7 +586,7 @@ package body apb is
   begin
     for m in masks'range loop
       if masks(m) = zero then
-        return make("masks(" & to_string(m) & ") has only zeros");
+        return to_fstr256("masks(" & to_string(m) & ") has only zeros");
       end if;
     end loop;
     return NULL_FSTR256;
@@ -596,7 +596,7 @@ package body apb is
   begin
     for b in addr'range loop
       if addr(b) /= '0' and addr(b) /= '1' then
-        return make("addr """ & to_string(addr) & """ has meta value at bit " & to_string(b));
+        return to_fstr256("addr """ & to_string(addr) & """ has meta value at bit " & to_string(b));
       end if;
     end loop;
     return NULL_FSTR256;
@@ -606,7 +606,7 @@ package body apb is
   begin
     for a in addrs'range loop
       if addr_has_meta(addrs(a)) /= NULL_FSTR256 then
-        return make("addrs(" & to_string(a) & "): " & addr_has_meta(addrs(a)));
+        return to_fstr256("addrs(" & to_string(a) & "): " & addr_has_meta(addrs(a)));
       end if;
     end loop;
     return NULL_FSTR256;
@@ -616,7 +616,7 @@ package body apb is
   begin
     for b in 0 to 1 loop
       if addr(b) /= '0' then
-        return make(
+        return to_fstr256(
           "unaligned addr """ & to_string(addr) & """, bit " & to_string(b) & " equals '" & to_string(addr(b)) & "'"
         );
       end if;
@@ -628,7 +628,7 @@ package body apb is
   begin
     for a in addrs'range loop
       if is_addr_aligned(addrs(a)) /= NULL_FSTR256 then
-        return make("addrs(" & to_string(a) & "): " & is_addr_aligned(addrs(a)));
+        return to_fstr256("addrs(" & to_string(a) & "): " & is_addr_aligned(addrs(a)));
       end if;
     end loop;
     return NULL_FSTR256;
@@ -638,7 +638,7 @@ package body apb is
     constant zero : std_logic_vector(31 downto 0) := (others => '0');
   begin
     if (std_logic_vector(addr) and not to_std_logic_vector(mask)) /= zero then
-      return make("addr """ & to_string(addr) & """ not in mask """ & to_string(mask) & """");
+      return to_fstr256("addr """ & to_string(addr) & """ not in mask """ & to_string(mask) & """");
     end if;
     return NULL_FSTR256;
   end function;
@@ -651,7 +651,7 @@ package body apb is
 
       for i in addrs'range loop
         if is_addr_in_mask(addrs(i), masks(i)) /= NULL_FSTR256 then
-          return make("index " & to_string(i) & ": " & is_addr_in_mask(addrs(i), masks(i)));
+          return to_fstr256("index " & to_string(i) & ": " & is_addr_in_mask(addrs(i), masks(i)));
         end if;
       end loop;
 
@@ -670,7 +670,7 @@ package body apb is
         if
           (to_std_logic_vector(masks(i) and masks(j)) and std_logic_vector(addrs(i) xor addrs(j))) = zero
         then
-          return make(
+          return to_fstr256(
             "addr space " & to_string(i) & " overlaps with addr space " & to_string(j) & LF &
             "  " & to_string(i) & ": addr = """ & to_string(addrs(i)) & """, mask = """ & to_string(masks(i)) & """" & LF &
             "  " & to_string(j) & ": addr = """ & to_string(addrs(j)) & """, mask = """ & to_string(masks(j)) & """"
