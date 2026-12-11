@@ -157,7 +157,8 @@ It is useful only for simulations."
   }
 
   namespace eval packet_dropper {
-    set doc "ToDo"
+    set doc "Module for dropping selected AXI stream packets.
+The predicate is controlled externally by the user."
 
     proc src {} {
       hbs::AddDep vhdl::amba5::axi-stream::pkg::src
@@ -229,6 +230,38 @@ It is useful only for simulations."
     proc tb_stream256_all_single_transfer_forward_one {} {
       _tb "tb_stream256_all_single_transfer_forward_one"
       hbs::AddFile tb/packet-dropper/tb_stream256_all_single_transfer_forward_one.vhd
+      hbs::Run
+    }
+
+    hbs::Register $doc
+  }
+
+  namespace eval packet_tap {
+    set doc "Module for splitting off a copy of AXI stream."
+
+    proc src {} {
+      hbs::AddDep vhdl::types::fstring::src
+      hbs::AddDep vhdl::amba5::axi-stream::pkg::src
+      hbs::SetLib "amba5_axi_stream"
+      hbs::AddFile packet_tap.vhd
+    }
+
+    proc _tb {top} {
+      hbs::SetTool "nvc"
+      if {$hbs::Tool eq "nvc"} {
+        hbs::AddPreSimCb hbs::SetArgPrefix "--messages=compact"
+        hbs::AddPreSimCb hbs::SetArgSuffix "--dump-arrays"
+      }
+      hbs::AddDep vhdl::amba5::axi-stream::bfm::src
+      hbs::AddDep vhdl::amba5::axi-stream::checker::src
+      hbs::SetTop $top
+      src
+      hbs::SetLib ""
+    }
+
+    proc tb_one_stream {} {
+      _tb "tb_one_stream"
+      hbs::AddFile tb/packet_tap/tb_one_stream.vhd
       hbs::Run
     }
 
